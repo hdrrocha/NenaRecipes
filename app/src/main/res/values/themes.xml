@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema base do app; a UI real é Compose Multiplatform (AppTheme). -->
+    <style name="Theme.NenaRecipes" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/tomato</item>
+        <item name="android:windowBackground">@color/cream</item>
+    </style>
+</resources>

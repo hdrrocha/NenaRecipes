@@ -1,0 +1,62 @@
+[versions]
+agp = "9.0.1"
+# Kotlin é fornecido pelo Kotlin embutido do AGP 9 (KGP 2.2.10). Compose precisa casar.
+kotlin = "2.2.10"
+
+# --- Compose Multiplatform (UI compartilhada) ---
+composeMultiplatform = "1.9.3"
+
+# --- AndroidX multiplataforma (variantes JetBrains) ---
+lifecycle = "2.9.0"            # org.jetbrains.androidx.lifecycle
+navigationCompose = "2.9.0"   # org.jetbrains.androidx.navigation
+
+# --- DI ---
+koin = "4.0.2"               # io.insert-koin (multiplataforma)
+
+# --- Kotlinx ---
+coroutines = "1.10.1"
+
+# --- Persistência local (offline-first) ---
+sqldelight = "2.0.2"
+
+# --- Android app (módulo :app) ---
+coreKtx = "1.16.0"
+activityCompose = "1.10.1"
+androidxLifecycle = "2.9.0"
+
+[libraries]
+# --- Kotlinx (commonMain) ---
+kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutines" }
+
+# --- SQLDelight (banco local multiplataforma) ---
+sqldelight-runtime = { group = "app.cash.sqldelight", name = "runtime", version.ref = "sqldelight" }
+sqldelight-coroutines-extensions = { group = "app.cash.sqldelight", name = "coroutines-extensions", version.ref = "sqldelight" }
+sqldelight-android-driver = { group = "app.cash.sqldelight", name = "android-driver", version.ref = "sqldelight" }
+sqldelight-native-driver = { group = "app.cash.sqldelight", name = "native-driver", version.ref = "sqldelight" }
+
+# --- AndroidX multiplataforma (commonMain) ---
+androidx-lifecycle-viewmodel = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-viewmodel", version.ref = "lifecycle" }
+androidx-lifecycle-viewmodel-compose = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "lifecycle" }
+androidx-lifecycle-runtime-compose = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycle" }
+androidx-navigation-compose = { group = "org.jetbrains.androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
+
+# --- Koin ---
+koin-core = { group = "io.insert-koin", name = "koin-core", version.ref = "koin" }
+koin-android = { group = "io.insert-koin", name = "koin-android", version.ref = "koin" }
+koin-compose-viewmodel = { group = "io.insert-koin", name = "koin-compose-viewmodel", version.ref = "koin" }
+
+# --- Android app (:app) ---
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "androidxLifecycle" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+# Plugins embutidos no classpath do AGP 9 (Kotlin embutido): aplicar SEM versão.
+android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library" }
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+# Plugins externos (não embutidos): aplicar COM versão.
+compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "composeMultiplatform" }
+sqldelight = { id = "app.cash.sqldelight", version.ref = "sqldelight" }
